@@ -6,20 +6,23 @@
 -- Se ejecuta con: npm run crear-bd (desde la carpeta api)
 -- =============================================================
 
--- Si la tabla ya existe, la borra: asi el script se puede ejecutar
--- muchas veces y siempre deja la base como nueva
-DROP TABLE IF EXISTS producto;
-
 -- La tabla producto: una fila por cada producto que se vende
-CREATE TABLE producto (
+CREATE TABLE IF NOT EXISTS producto (
     codigo        TEXT    NOT NULL PRIMARY KEY,  -- el codigo del producto: PR001. PRIMARY KEY = no se puede repetir
     nombre        TEXT    NOT NULL,              -- el nombre: Mouse HP. NOT NULL = obligatorio
     stock         INTEGER NOT NULL,              -- cuantas unidades hay en bodega
     valorunitario REAL    NOT NULL               -- cuanto vale una unidad, en pesos
 );
 
--- Los 8 productos de ejemplo
-INSERT INTO producto (codigo, nombre, stock, valorunitario) VALUES
+CREATE TABLE IF NOT EXISTS pedidos (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre_cliente TEXT    NOT NULL,
+    fecha          TEXT    NOT NULL,
+    total          REAL    NOT NULL CHECK (total >= 0)
+);
+
+-- Productos de ejemplo: INSERT OR IGNORE conserva los registros ya existentes.
+INSERT OR IGNORE INTO producto (codigo, nombre, stock, valorunitario) VALUES
 ('PR001', 'Laptop Lenovo IdeaPad', 17, 2500000),
 ('PR002', 'Monitor Samsung 24"', 27, 800000),
 ('PR003', 'Teclado Logitech K380', 42, 150000),
