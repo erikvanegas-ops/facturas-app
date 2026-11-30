@@ -1,0 +1,16 @@
+{
+  "name": "facturas-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "crear-bd": "npm --prefix api run crear-bd",
+    "predev": "npm run crear-bd",
+    "dev": "concurrently --kill-others --names API,FRONT \"npm --prefix api run dev\" \"npm --prefix front run dev\"",
+    "build": "npm --prefix front run build",
+    "prestart": "npm run crear-bd && npm run build",
+    "start": "concurrently --kill-others --names API,FRONT \"npm --prefix api run start\" \"npm --prefix front run start\""
+  },
+  "dependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
