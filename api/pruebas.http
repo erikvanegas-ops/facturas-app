@@ -60,3 +60,19 @@ Content-Type: application/json
 
 ### 9. Eliminar el PR009 (204)
 DELETE http://localhost:3001/api/productos/PR009
+
+### 10. Listar pedidos
+GET http://localhost:3001/api/pedidos
+
+### 11. Consultar un pedido por id
+GET http://localhost:3001/api/pedidos/1
+
+### 12. Crear un pedido (201)
+POST http://localhost:3001/api/pedidos
+Content-Type: application/json
+
+{
+  "nombre_cliente": "Ana Pérez",
+  "fecha": "2026-11-29T15:00:00.000Z",
+  "total": 125000
+}
